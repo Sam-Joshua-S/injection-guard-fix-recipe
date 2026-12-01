@@ -1,0 +1,30 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Everything downloaded or generated at runtime stays local:
+# datasets, generated train/test data, predictions, checkpoints, logs.
+work/
+data/
+runs/
+# gate metrics are part of the evidence; weights and predictions are not
+!results/runs/
+!results/*.csv
+!results/*.json
+checkpoints/
+preds/
+*.parquet
+*.jsonl
+*.safetensors
+*.bin
+*.pt
+*.onnx
+*.log
+*.eval
+
+# Local environment with runtime-only identifiers
+.env
+.env.*

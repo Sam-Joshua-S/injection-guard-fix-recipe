@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "injection-guard-fix-recipe"
+version = "0.1.0"
+description = "Data-only fine-tune attempt for a small prompt-injection guard. The attempt does not meet its release gates."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "SamJoshua" }]
+keywords = ["prompt-injection", "ai-security", "agents"]
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pandas>=2.2", "huggingface_hub>=0.24"]
+train = [
+    "torch",
+    "transformers",
+    "tokenizers",
+    "huggingface_hub",
+    "safetensors",
+    "peft",
+    "accelerate",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "PyYAML",
+]
+
+[project.urls]
+Homepage = "https://huggingface.co/SamJoshua/injection-guard-fix-recipe"
+HuggingFace = "https://huggingface.co/SamJoshua"
+
+[tool.setuptools.packages.find]
+include = ["guardtune*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
